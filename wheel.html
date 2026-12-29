@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>节气盘 · 二十四节气长卷 — 时序</title>
+  <meta name="description" content="二十四节气圆盘：以立春为始，顺时针一周。点选任意节点查看太阳黄经、公历日期与释义，再点一次进入该节气详情页。">
+  <meta name="theme-color" content="#f3ede0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23b33a23'/%3E%3Ctext x='32' y='44' font-family='serif' font-size='38' font-weight='700' fill='%23f3ede0' text-anchor='middle'%3E%E8%8A%82%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles/fonts.css">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/pages.css">
+</head>
+<body data-season="winter" data-root="" data-page="wheel">
+
+  <a class="skip-link" href="#main">跳到正文</a>
+  <noscript>
+    <p style="margin:0;padding:12px 20px;background:#b33a23;color:#fbf7ec;font-family:serif;text-align:center;">
+      节气盘需启用 JavaScript 绘制；你也可以直接打开 <a href="calendar.html" style="color:#fff;text-decoration:underline;">节气历</a> 按二十四笺逐页阅读。
+    </p>
+  </noscript>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div id="live" class="sr-only" aria-live="polite"></div>
+
+  <header class="topbar" id="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html" aria-label="时序 · 二十四节气长卷，回到卷首">
+        <span class="brand-seal" aria-hidden="true">廿四</span>
+        <span class="brand-name">时序<i>·</i>节气长卷</span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="index.html">卷首</a>
+        <a href="wheel.html" aria-current="page">节气盘</a>
+        <a href="hou.html">物候</a>
+        <a href="calendar.html">节气历</a>
+        <a href="about.html">关于</a>
+      </nav>
+      <div class="topbar-meta">
+        <span class="today" id="todayLabel">12月28日</span>
+        <a class="now-chip" id="nowChip" href="terms/dongzhi.html" title="当前节气：冬至，查看详情" aria-label="当前节气：冬至，查看详情">
+          <i aria-hidden="true"></i><span id="nowTerm">冬至</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <section class="section page-section wheel-section" id="wheel" aria-labelledby="wheel-title">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="面包屑">
+          <a href="index.html">卷首</a>
+          <span class="crumb-sep" aria-hidden="true">/</span>
+          <span aria-current="page">节气盘</span>
+        </nav>
+
+        <header class="section-head">
+          <p class="section-kicker">节气盘 · 周而复始</p>
+          <h1 class="section-title" id="wheel-title">一年三百六十日，<br>都在这盘里转</h1>
+          <p class="section-lede">以立春为始，顺时针一周。太阳每行十五度，便交一个节气；点选任意节点查看释义，再点一次（或按回车）进入该节气的详情页。</p>
+        </header>
+
+        <div class="wheel-layout">
+          <div class="wheel-stage reveal">
+            <svg id="wheelSvg" viewBox="0 0 640 640" role="group" aria-label="二十四节气圆盘，可点选或使用方向键切换节气"></svg>
+          </div>
+
+          <div class="wheel-panel reveal" style="--rd:140ms">
+            <p class="panel-index" id="panelIndex">第 22 节气 · 共 24</p>
+            <h2 class="panel-name" id="panelName">冬至</h2>
+            <p class="panel-desc" id="panelDesc">白昼最短，黑夜最长。古人有「冬至大如年」的说法；从这天起数九，最冷的日子要一格格数着过。</p>
+            <dl class="panel-facts">
+              <div><dt>太阳黄经</dt><dd id="panelDegree">270°</dd></div>
+              <div><dt>公历日期</dt><dd id="panelDate">12.21 — 12.23</dd></div>
+              <div><dt>时令</dt><dd id="panelSeason">冬 · 藏</dd></div>
+            </dl>
+            <a class="panel-link" id="panelLink" href="terms/dongzhi.html" aria-label="展读「冬至」全文">
+              <span id="panelLinkText">展读「冬至」全文</span><i aria-hidden="true">→</i>
+            </a>
+            <p class="panel-hint"><span aria-hidden="true">↺</span>点击盘上节点查看释义；再点一次已选节点，或聚焦后按回车，进入该节气详情页。也可用方向键逐节气移动。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="wrap next-links" aria-label="继续浏览">
+      <span class="next-label">继续读</span>
+      <a href="hou.html">物候 · 风物 <i aria-hidden="true">→</i></a>
+      <a href="calendar.html">节气历 · 二十四笺 <i aria-hidden="true">→</i></a>
+      <a href="index.html">回到卷首 <i aria-hidden="true">→</i></a>
+    </nav>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <span class="seal seal--lg" aria-hidden="true">时序</span>
+        <div>
+          <p class="footer-title">二十四节气 · 时序长卷</p>
+          <p class="footer-note">日期为公历常值近似，交节时刻每年略有出入；三候据《月令七十二候集解》，诗句为各家名篇摘引，供文化赏读。</p>
+        </div>
+      </div>
+      <a class="to-top" href="index.html"><span aria-hidden="true">↑</span>回到卷首</a>
+    </div>
+  </footer>
+
+  <script src="scripts/data.js"></script>
+  <script src="scripts/site.js"></script>
+  <script src="scripts/page-wheel.js"></script>
+</body>
+</html>

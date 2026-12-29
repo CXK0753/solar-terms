@@ -1,0 +1,19 @@
+/* ============================================================
+   字体层 · 自包含的思源宋体 / 思源黑体（Noto Serif / Sans SC）
+   仅保留本卷实际用到的 1044 个字形，体积约 700 KB，离线双击即可加载。
+   来源：系统安装的 NotoSerifSC-VF / NotoSansSC-VF（可变字重），SIL OFL 1.1。
+   ============================================================ */
+@font-face {
+  font-family: "Noto Serif SC";
+  src: url("../assets/fonts/NotoSerifSC-var.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans SC";
+  src: url("../assets/fonts/NotoSansSC-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}

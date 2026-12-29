@@ -1,0 +1,80 @@
+/* ============================================================
+   令牌层 · Design Tokens
+   方向：编辑杂志 × 东方长卷 —— 宣纸暖白、墨色正文、朱砂唯一强调色。
+   所有组件只引用变量，不写裸色值。
+   ============================================================ */
+:root {
+  /* —— 色板：纸 / 墨 / 朱 —— */
+  --paper: #f3ede0;
+  --paper-deep: #e9e0ce;
+  --card: #fbf7ec;
+  --ink: #1d1a14;
+  --ink-2: #3b352b;
+  --muted: #6c6252;
+
+  --cinnabar: #b33a23;
+  --cinnabar-deep: #8a2a17;
+  --cinnabar-tint: rgba(179, 58, 35, 0.1);
+
+  --rule: rgba(29, 26, 20, 0.16);
+  --rule-strong: rgba(29, 26, 20, 0.36);
+
+  /* —— 四季淡彩：只作节气盘与季名的低饱和区分，不作强调色 —— */
+  --tint-spring: #5e7f63;
+  --tint-summer: #c0603a;
+  --tint-autumn: #b08a3e;
+  --tint-winter: #56718a;
+
+  /* —— 字体：展示字思源宋体（系统已装），正文思源黑体，数字用典雅的 Palatino —— */
+  --font-display: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", SimSun, serif;
+  --font-body: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-num: "Palatino Linotype", "Book Antiqua", Palatino, "Noto Serif SC", Georgia, serif;
+
+  /* —— 字阶（模块化：大字展示 + 四级正文） —— */
+  --text-xs: 0.8125rem;   /* 13 */
+  --text-sm: 0.875rem;    /* 14 */
+  --text-base: 1rem;      /* 16 */
+  --text-md: 1.125rem;    /* 18 */
+  --text-lg: 1.3125rem;   /* 21 */
+  --text-xl: 1.625rem;    /* 26 */
+  --text-2xl: 2rem;       /* 32 */
+  --text-3xl: 2.5rem;     /* 40 */
+  --text-4xl: 3.25rem;    /* 52 */
+
+  /* —— 间距阶梯 —— */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 40px;
+  --space-6: 64px;
+  --space-7: 96px;
+  --space-8: 128px;
+
+  /* —— 圆角与阴影 —— */
+  --radius-xs: 2px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+
+  --shadow-1: 0 2px 10px rgba(60, 42, 20, 0.08);
+  --shadow-2: 0 14px 36px rgba(60, 42, 20, 0.14);
+  --shadow-3: 0 28px 72px rgba(60, 42, 20, 0.18);
+
+  /* —— 动效 —— */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 160ms;
+  --dur-base: 320ms;
+  --dur-slow: 680ms;
+
+  /* —— 布局 —— */
+  --wrap: 1320px;
+  --gutter: clamp(20px, 5vw, 72px);
+  --topbar-h: 68px;
+}
+
+/* 随所选节气切换的季色变量（供背景晕染取用） */
+[data-season="spring"] { --season-tint: var(--tint-spring); }
+[data-season="summer"] { --season-tint: var(--tint-summer); }
+[data-season="autumn"] { --season-tint: var(--tint-autumn); }
+[data-season="winter"] { --season-tint: var(--tint-winter); }

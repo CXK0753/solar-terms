@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>物候 · 二十四节气长卷 — 时序</title>
+  <meta name="description" content="二十四节气物候：五日为一候，三候为一气。切换任意节气，读其三候、习俗、时令食单与诗句。">
+  <meta name="theme-color" content="#f3ede0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23b33a23'/%3E%3Ctext x='32' y='44' font-family='serif' font-size='38' font-weight='700' fill='%23f3ede0' text-anchor='middle'%3E%E8%8A%82%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles/fonts.css">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/pages.css">
+</head>
+<body data-season="winter" data-root="" data-page="hou">
+
+  <a class="skip-link" href="#main">跳到正文</a>
+  <noscript>
+    <p style="margin:0;padding:12px 20px;background:#b33a23;color:#fbf7ec;font-family:serif;text-align:center;">
+      物候切换需启用 JavaScript；以下为默认展示的冬至三候，也可直接进入 <a href="terms/dongzhi.html" style="color:#fff;text-decoration:underline;">冬至详情页</a>。
+    </p>
+  </noscript>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div id="live" class="sr-only" aria-live="polite"></div>
+
+  <header class="topbar" id="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html" aria-label="时序 · 二十四节气长卷，回到卷首">
+        <span class="brand-seal" aria-hidden="true">廿四</span>
+        <span class="brand-name">时序<i>·</i>节气长卷</span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="index.html">卷首</a>
+        <a href="wheel.html">节气盘</a>
+        <a href="hou.html" aria-current="page">物候</a>
+        <a href="calendar.html">节气历</a>
+        <a href="about.html">关于</a>
+      </nav>
+      <div class="topbar-meta">
+        <span class="today" id="todayLabel">12月28日</span>
+        <a class="now-chip" id="nowChip" href="terms/dongzhi.html" title="当前节气：冬至，查看详情" aria-label="当前节气：冬至，查看详情">
+          <i aria-hidden="true"></i><span id="nowTerm">冬至</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <section class="section page-section hou-section" id="hou" aria-labelledby="hou-title">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="面包屑">
+          <a href="index.html">卷首</a>
+          <span class="crumb-sep" aria-hidden="true">/</span>
+          <span aria-current="page">物候</span>
+        </nav>
+
+        <header class="section-head">
+          <p class="section-kicker">物候 · 风物</p>
+          <h1 class="section-title" id="hou-title">一候一候，<br>数完这一年</h1>
+          <p class="section-lede">五日为一候，三候为一气。古人把草木鸟兽的细微动静写进历法，当作时间的刻度。点选下面任一节气，换一页风物来看。</p>
+        </header>
+
+        <nav class="term-switch" id="houSwitcher" aria-label="切换节气"></nav>
+
+        <div class="hou-current">
+          <p class="panel-index" id="houIndex">第 22 节气 · 共 24 · 冬</p>
+          <h2 class="hou-term-name" id="houTermName">冬至</h2>
+          <p class="hou-term-tagline" id="houTermTagline">冬至一阳生，数九自此始</p>
+          <p class="hou-term-desc" id="houTermDesc">白昼最短，黑夜最长。古人有「冬至大如年」的说法；从这天起数九，最冷的日子要一格格数着过。</p>
+          <a class="text-link" id="houTermLink" href="terms/dongzhi.html">展读「冬至」全文 <i aria-hidden="true">→</i></a>
+        </div>
+
+        <div class="hou-layout">
+          <ol class="hou-list" id="houList" aria-label="当前节气三候">
+            <li class="hou-row">
+              <span class="hou-row-idx">01</span>
+              <div class="hou-row-body">
+                <h3 class="hou-row-name">蚯蚓结</h3>
+                <p class="hou-row-note">蚯蚓蜷在土里，像打了结</p>
+              </div>
+            </li>
+            <li class="hou-row">
+              <span class="hou-row-idx">02</span>
+              <div class="hou-row-body">
+                <h3 class="hou-row-name">麋角解</h3>
+                <p class="hou-row-note">麋鹿的角，从尖端开始脱落</p>
+              </div>
+            </li>
+            <li class="hou-row">
+              <span class="hou-row-idx">03</span>
+              <div class="hou-row-body">
+                <h3 class="hou-row-name">水泉动</h3>
+                <p class="hou-row-note">地底的水，已经悄悄回暖</p>
+              </div>
+            </li>
+          </ol>
+
+          <aside class="hou-side">
+            <div class="side-block">
+              <h3>习俗</h3>
+              <ul class="customs" id="customsList">
+                <li>吃饺子</li>
+                <li>吃汤圆</li>
+                <li>数九</li>
+                <li>祭祖</li>
+              </ul>
+            </div>
+            <div class="side-block">
+              <h3>时令食单</h3>
+              <p class="food-text" id="foodText">饺子（北）· 汤圆（南）</p>
+            </div>
+            <div class="side-block">
+              <h3>诗句</h3>
+              <div class="poem-inline" id="houPoem">
+                <p>天时人事日相催，</p>
+                <p>冬至阳生春又来。</p>
+              </div>
+              <p class="poem-inline-source" id="houPoemSource">杜甫《小至》</p>
+            </div>
+            <div class="side-block">
+              <h3>卷中提示</h3>
+              <p class="side-note">三候取自《月令七十二候集解》通行本；习俗与食单因南北风土而异，取其大意而已。</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <nav class="wrap next-links" aria-label="继续浏览">
+      <span class="next-label">继续读</span>
+      <a href="wheel.html">节气盘 · 圆盘总览 <i aria-hidden="true">→</i></a>
+      <a href="calendar.html">节气历 · 二十四笺 <i aria-hidden="true">→</i></a>
+      <a href="index.html">回到卷首 <i aria-hidden="true">→</i></a>
+    </nav>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <span class="seal seal--lg" aria-hidden="true">时序</span>
+        <div>
+          <p class="footer-title">二十四节气 · 时序长卷</p>
+          <p class="footer-note">日期为公历常值近似，交节时刻每年略有出入；三候据《月令七十二候集解》，诗句为各家名篇摘引，供文化赏读。</p>
+        </div>
+      </div>
+      <a class="to-top" href="index.html"><span aria-hidden="true">↑</span>回到卷首</a>
+    </div>
+  </footer>
+
+  <script src="scripts/data.js"></script>
+  <script src="scripts/site.js"></script>
+  <script src="scripts/page-hou.js"></script>
+</body>
+</html>

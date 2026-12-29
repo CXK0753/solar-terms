@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>关于长卷 · 二十四节气长卷 — 时序</title>
+  <meta name="description" content="「时序 · 二十四节气长卷」的后记：主题、分页结构、视觉与排版、技术与可访问性、数据出处与目录结构。">
+  <meta name="theme-color" content="#f3ede0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23b33a23'/%3E%3Ctext x='32' y='44' font-family='serif' font-size='38' font-weight='700' fill='%23f3ede0' text-anchor='middle'%3E%E8%8A%82%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles/fonts.css">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/pages.css">
+</head>
+<body data-season="winter" data-root="" data-page="about">
+
+  <a class="skip-link" href="#main">跳到正文</a>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html" aria-label="时序 · 二十四节气长卷，回到卷首">
+        <span class="brand-seal" aria-hidden="true">廿四</span>
+        <span class="brand-name">时序<i>·</i>节气长卷</span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="index.html">卷首</a>
+        <a href="wheel.html">节气盘</a>
+        <a href="hou.html">物候</a>
+        <a href="calendar.html">节气历</a>
+        <a href="about.html" aria-current="page">关于</a>
+      </nav>
+      <div class="topbar-meta">
+        <span class="today" id="todayLabel">12月28日</span>
+        <a class="now-chip" id="nowChip" href="terms/dongzhi.html" title="当前节气：冬至，查看详情" aria-label="当前节气：冬至，查看详情">
+          <i aria-hidden="true"></i><span id="nowTerm">冬至</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <section class="section page-section about-section" aria-labelledby="about-title">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="面包屑">
+          <a href="index.html">卷首</a>
+          <span class="crumb-sep" aria-hidden="true">/</span>
+          <span aria-current="page">关于</span>
+        </nav>
+
+        <header class="section-head">
+          <p class="section-kicker">关于长卷 · 卷末后记</p>
+          <h1 class="section-title" id="about-title">为什么是一卷，<br>又为什么分成五页</h1>
+          <p class="section-lede">「时序」把二十四节气做成一部可以翻阅的宣纸长卷：视觉上是一卷到底，结构上则分页而立——每一页只讲一件事，每一张节气笺都有自己的地址。</p>
+        </header>
+
+        <div class="prose reveal">
+          <h2><span>01</span>主题与分页</h2>
+          <p>二十四节气是中国人把一年切成二十四段的刻度：太阳每行十五度交一节，一节三候，一候五日。作品围绕「时间看得见」展开，先让读者在卷首看到今天所在的节气，再依次进入周期（节气盘）、物候（三候与风物）、全年（节气历）与单页细读（节气笺）。</p>
+          <p>全站共 29 个页面：卷首、节气盘、物候、节气历、关于 5 个功能页，加 24 个节气详情页。页面之间全部使用真实的 <code>&lt;a href&gt;</code> 链接跳转，不依赖前端路由，浏览器前进、后退、刷新、收藏单页与直接分享某个节气链接都能正常工作。</p>
+
+          <h2><span>02</span>页面结构</h2>
+          <div class="about-grid">
+            <div class="about-card">
+              <h3><a href="index.html">卷首 · index.html</a></h3>
+              <p>今日节气首屏、三候、交节倒计时，下方是五页导览卡与二十四节气索引。</p>
+            </div>
+            <div class="about-card">
+              <h3><a href="wheel.html">节气盘 · wheel.html</a></h3>
+              <p>SVG 圆盘以立春为始顺时针排布二十四节气；点选节点看释义，再点一次或按回车进入详情页。</p>
+            </div>
+            <div class="about-card">
+              <h3><a href="hou.html">物候 · hou.html</a></h3>
+              <p>二十四节气切换条，一次读完一个节气的三候、习俗、时令食单与诗句；地址带 <code>?i=</code> 参数，可收藏。</p>
+            </div>
+            <div class="about-card">
+              <h3><a href="calendar.html">节气历 · calendar.html</a></h3>
+              <p>春夏秋冬各六节，二十四张节气笺全部是真实链接，当令节气带「当令」小签。</p>
+            </div>
+            <div class="about-card">
+              <h3>节气笺 · terms/*.html</h3>
+              <p>二十四个独立静态页面，每页含释义、诗句、三候、习俗、食单，以及上一节气 / 下一节气的翻页链接。</p>
+            </div>
+            <div class="about-card">
+              <h3><a href="about.html">后记 · about.html</a></h3>
+              <p>即本页：结构、视觉、技术、数据出处与目录说明。</p>
+            </div>
+          </div>
+
+          <h2><span>03</span>视觉与排版</h2>
+          <p>配色只用三种主色：宣纸暖白作底、墨色作文、朱砂作唯一强调色；四季另配四种低饱和淡彩，只用于节气盘弧带与季名，不抢强调色。标题用思源宋体，正文说明用思源黑体，数字用 Palatino。</p>
+          <div class="swatches" aria-label="色板">
+            <span class="swatch"><i style="background:#f3ede0"></i>纸 #f3ede0</span>
+            <span class="swatch"><i style="background:#e9e0ce"></i>深纸 #e9e0ce</span>
+            <span class="swatch"><i style="background:#1d1a14"></i>墨 #1d1a14</span>
+            <span class="swatch"><i style="background:#b33a23"></i>朱砂 #b33a23</span>
+            <span class="swatch"><i style="background:#5e7f63"></i>春 #5e7f63</span>
+            <span class="swatch"><i style="background:#c0603a"></i>夏 #c0603a</span>
+            <span class="swatch"><i style="background:#b08a3e"></i>秋 #b08a3e</span>
+            <span class="swatch"><i style="background:#56718a"></i>冬 #56718a</span>
+          </div>
+          <p>版面以编辑杂志的层级组织：大字节气名、竖排诗笺、朱砂小印、细线分隔与充足留白。纸纹与季节粒子（春瓣、夏萤、秋叶、冬雪）随所选节气的季色切换，但始终压在内容之下。</p>
+
+          <h2><span>04</span>技术与可访问性</h2>
+          <ul>
+            <li>零外部依赖：纯 HTML、CSS 与原生 JavaScript，classic script 加载，双击 <code>index.html</code> 即可用 <code>file://</code> 浏览全站。</li>
+            <li>多页跳转：5 个功能页与 24 个节气详情页均为独立 HTML；详情页由 <code>scripts/build-terms.mjs</code> 依据同一份 <code>scripts/data.js</code> 静态生成，数据只维护一处。</li>
+            <li>语义与键盘：<code>skip-link</code>、<code>main</code>、<code>nav</code>、<code>aria-current</code>、<code>aria-live</code> 播报；节气盘节点可聚焦，方向键逐节气移动，回车进入详情页。</li>
+            <li>动效降级：遵循 <code>prefers-reduced-motion</code>，关闭粒子与滚动入场。</li>
+            <li>响应式：390 / 768 / 1440 三档验证无横向溢出；窄屏顶栏改为两行，主导航保持在第二行可横向滑动，不会消失。</li>
+            <li>字体子集化：思源宋体 / 思源黑体仅保留页面用到的字形，转 <code>woff2</code> 后约 700 KB。</li>
+          </ul>
+
+          <h2><span>05</span>数据与出处</h2>
+          <p>节气顺序与太阳黄经按通行历法排列（立春 315° 起，每节气递增 15°）；三候名称与物候解说取自《月令七十二候集解》通行本，释义为编者转述；诗句为历代名篇摘引并标注作者与篇名；习俗与食单因南北风土而异，取其大意。公历日期为常值近似，交节时刻每年略有出入，可作文化赏读，不作历法依据。</p>
+
+          <h2><span>06</span>目录结构</h2>
+<pre><code>solar-terms/
+├── index.html              卷首（今日节气 + 导览 + 索引）
+├── wheel.html              节气盘
+├── hou.html                物候 · 风物
+├── calendar.html           节气历
+├── about.html              关于长卷（本页）
+├── terms/                  24 个节气详情页（build-terms.mjs 生成）
+│   ├── lichun.html … dongzhi.html … dahan.html
+├── styles/
+│   ├── fonts.css           字体声明（子集化 woff2）
+│   ├── tokens.css          设计令牌：色板 / 字阶 / 间距 / 动效
+│   ├── base.css            重置 / 排版 / 纸纹 / 动效降级
+│   ├── components.css      顶栏 / 卷首 / 节气盘 / 物候 / 节气历 / 页脚
+│   └── pages.css           多页结构 / 导览卡 / 节气详情页 / 后记
+├── scripts/
+│   ├── data.js             二十四节气数据（唯一数据源）
+│   ├── site.js             公共层：顶栏今日 / 倒计时 / 粒子 / 入场
+│   ├── page-home.js        卷首
+│   ├── page-wheel.js       节气盘
+│   ├── page-hou.js         物候
+│   ├── page-calendar.js    节气历
+│   └── build-terms.mjs     生成 terms/*.html 的 Node 脚本
+├── assets/fonts/           子集字体
+└── README.md</code></pre>
+
+          <h2><span>07</span>构建与更新</h2>
+          <p>修改 <code>scripts/data.js</code> 后，在项目根目录执行下面一条命令，即可重新生成 24 个节气详情页（纯 Node，无需安装任何依赖）：</p>
+<pre><code>node scripts/build-terms.mjs</code></pre>
+          <p>其余页面直接编辑对应 HTML 即可，无需构建。</p>
+        </div>
+      </div>
+    </section>
+
+    <nav class="wrap next-links" aria-label="继续浏览">
+      <span class="next-label">继续读</span>
+      <a href="index.html">回到卷首 <i aria-hidden="true">→</i></a>
+      <a href="wheel.html">节气盘 · 圆盘总览 <i aria-hidden="true">→</i></a>
+      <a href="calendar.html">节气历 · 二十四笺 <i aria-hidden="true">→</i></a>
+    </nav>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <span class="seal seal--lg" aria-hidden="true">时序</span>
+        <div>
+          <p class="footer-title">二十四节气 · 时序长卷</p>
+          <p class="footer-note">日期为公历常值近似，交节时刻每年略有出入；三候据《月令七十二候集解》，诗句为各家名篇摘引，供文化赏读。</p>
+        </div>
+      </div>
+      <a class="to-top" href="index.html"><span aria-hidden="true">↑</span>回到卷首</a>
+    </div>
+  </footer>
+
+  <script src="scripts/data.js"></script>
+  <script src="scripts/site.js"></script>
+</body>
+</html>

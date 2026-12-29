@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>时序 · 二十四节气长卷 — 卷首</title>
+  <meta name="description" content="二十四节气多页长卷的卷首：今日节气、三候、倒计时，以及节气盘、物候、节气历、二十四节气笺的导览入口。">
+  <meta name="theme-color" content="#f3ede0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23b33a23'/%3E%3Ctext x='32' y='44' font-family='serif' font-size='38' font-weight='700' fill='%23f3ede0' text-anchor='middle'%3E%E8%8A%82%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles/fonts.css">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/pages.css">
+</head>
+<body data-season="winter" data-root="" data-page="home">
+
+  <a class="skip-link" href="#main">跳到正文</a>
+  <noscript>
+    <p style="margin:0;padding:12px 20px;background:#b33a23;color:#fbf7ec;font-family:serif;text-align:center;">
+      本页需启用 JavaScript 才能渲染当前节气与导览链接；以下为默认展示的冬至内容。其余页面（物候、节气历、节气详情）可直接打开。
+    </p>
+  </noscript>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div id="live" class="sr-only" aria-live="polite"></div>
+
+  <header class="topbar" id="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html" aria-label="时序 · 二十四节气长卷，回到卷首">
+        <span class="brand-seal" aria-hidden="true">廿四</span>
+        <span class="brand-name">时序<i>·</i>节气长卷</span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="index.html" aria-current="page">卷首</a>
+        <a href="wheel.html">节气盘</a>
+        <a href="hou.html">物候</a>
+        <a href="calendar.html">节气历</a>
+        <a href="about.html">关于</a>
+      </nav>
+      <div class="topbar-meta">
+        <span class="today" id="todayLabel">12月28日</span>
+        <a class="now-chip" id="nowChip" href="terms/dongzhi.html" title="当前节气：冬至，查看详情" aria-label="当前节气：冬至，查看详情">
+          <i aria-hidden="true"></i><span id="nowTerm">冬至</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ============ 卷首 · 今日节气 ============ -->
+    <section class="hero" id="top" aria-labelledby="heroName">
+      <span class="hero-watermark" id="heroWatermark" aria-hidden="true">冬</span>
+      <div class="wrap hero-grid">
+        <div class="hero-main">
+          <p class="eyebrow rise" style="--d:60ms">
+            <span class="eyebrow-rule" aria-hidden="true"></span>
+            <span id="heroIndex">第 22 节气</span>
+            <span class="eyebrow-sep" aria-hidden="true">/</span>
+            <span>共 24</span>
+            <span class="eyebrow-sep" aria-hidden="true">/</span>
+            <span id="heroSeason">冬</span>
+          </p>
+          <h1 class="term-name rise" id="heroName" tabindex="-1" style="--d:130ms">冬至</h1>
+          <p class="term-pinyin rise" id="heroPinyin" style="--d:200ms">DONG ZHI</p>
+          <p class="term-meta rise" style="--d:260ms">
+            <span id="heroDate">12月21日 — 12月23日</span>
+            <span class="meta-dot" aria-hidden="true"></span>
+            <span>太阳黄经 <span id="heroDegree">270°</span></span>
+          </p>
+          <p class="term-tagline rise" id="heroTagline" style="--d:310ms">冬至一阳生，数九自此始</p>
+          <div class="countdown rise" style="--d:380ms">
+            <span class="countdown-label">距 <b id="nextName">小寒</b> 还有</span>
+            <span class="countdown-clock" role="timer" aria-label="距下一个节气的倒计时">
+              <b id="cdDays">00</b><i>天</i>
+              <b id="cdHours">00</b><i>时</i>
+              <b id="cdMins">00</b><i>分</i>
+              <b id="cdSecs">00</b><i>秒</i>
+            </span>
+          </div>
+        </div>
+
+        <aside class="hero-poem rise" style="--d:300ms" aria-label="节气诗句">
+          <div class="poem-vertical" id="heroPoem">
+            <p class="poem-line">天时人事日相催，</p>
+            <p class="poem-line">冬至阳生春又来。</p>
+          </div>
+          <div class="poem-foot">
+            <p class="poem-source" id="heroPoemSource">杜甫《小至》</p>
+            <span class="seal" aria-hidden="true">诗</span>
+          </div>
+        </aside>
+      </div>
+
+      <div class="wrap">
+        <ol class="hero-hou rise" id="heroHou" style="--d:440ms" aria-label="当前节气三候"></ol>
+      </div>
+
+      <a class="scroll-cue" href="#guide" aria-label="向下查看长卷导览">
+        <span>展卷</span><i aria-hidden="true"></i>
+      </a>
+    </section>
+
+    <!-- ============ 长卷导览 ============ -->
+    <section class="section section-tint guide-section" id="guide" aria-labelledby="guide-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="section-kicker">长卷导览 · 分页而读</p>
+          <h2 class="section-title" id="guide-title">一卷分五页，<br>一页一重风景</h2>
+          <p class="section-lede">卷首只留今日节气与导览；节气盘、物候、节气历各立一页，二十四节气再各成一笺。每张卡片都是一次真正的页面跳转，浏览器前进后退、收藏单页都好用。</p>
+        </header>
+
+        <div class="guide-grid">
+          <a class="guide-card reveal" href="wheel.html">
+            <span class="guide-num">01</span>
+            <span class="guide-kicker">图 · 周而复始</span>
+            <h3 class="guide-title">节气盘</h3>
+            <p class="guide-text">以立春为始，顺时针一周。点选盘上任意节点看释义，再点一次进入该节气详情页。</p>
+            <span class="guide-more">进入节气盘 <i aria-hidden="true">→</i></span>
+          </a>
+
+          <a class="guide-card reveal" href="hou.html" style="--rd:90ms">
+            <span class="guide-num">02</span>
+            <span class="guide-kicker">候 · 五日一候</span>
+            <h3 class="guide-title">物候 · 风物</h3>
+            <p class="guide-text">三候、习俗、食单与诗句，一页读完一个节气的风物；二十四节气可随时切换。</p>
+            <span class="guide-more">进入物候页 <i aria-hidden="true">→</i></span>
+          </a>
+
+          <a class="guide-card reveal" href="calendar.html" style="--rd:180ms">
+            <span class="guide-num">03</span>
+            <span class="guide-kicker">笺 · 四季六节</span>
+            <h3 class="guide-title">节气历</h3>
+            <p class="guide-text">春夏秋冬各占六节，二十四张节气笺铺成一整年，点选任一笺进入详情页。</p>
+            <span class="guide-more">翻看节气历 <i aria-hidden="true">→</i></span>
+          </a>
+
+          <a class="guide-card guide-card--wide guide-card--today reveal" id="todayGuideLink" href="terms/dongzhi.html">
+            <span class="guide-num">04</span>
+            <span class="guide-kicker">今 · 当前节气笺</span>
+            <h3 class="guide-title" id="todayGuideName">冬至</h3>
+            <p class="guide-text" id="todayGuideText">12月21日 — 12月23日 · 第 22 节气 · 太阳黄经 270° · 冬（藏）</p>
+            <span class="guide-more"><span id="todayGuideMore">展读「冬至」</span> <i aria-hidden="true">→</i></span>
+          </a>
+
+          <a class="guide-card guide-card--wide reveal" href="about.html" style="--rd:90ms">
+            <span class="guide-num">05</span>
+            <span class="guide-kicker">记 · 卷末后记</span>
+            <h3 class="guide-title">关于长卷</h3>
+            <p class="guide-text">主题与结构、视觉与排版、技术与可访问性、数据出处与目录结构，都记在这一页。</p>
+            <span class="guide-more">读后记 <i aria-hidden="true">→</i></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 二十四节气索引 ============ -->
+    <section class="section index-section" id="term-index" aria-labelledby="index-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="section-kicker">节令索引 · 二十四笺</p>
+          <h2 class="section-title" id="index-title">要读哪一节气，<br>从这里翻</h2>
+          <p class="section-lede">按四季排列的二十四张节气笺，点名字直接进入该节气详情页。</p>
+        </header>
+        <div class="term-index reveal" id="termIndex"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <span class="seal seal--lg" aria-hidden="true">时序</span>
+        <div>
+          <p class="footer-title">二十四节气 · 时序长卷</p>
+          <p class="footer-note">日期为公历常值近似，交节时刻每年略有出入；三候据《月令七十二候集解》，诗句为各家名篇摘引，供文化赏读。</p>
+        </div>
+      </div>
+      <a class="to-top" href="#top"><span aria-hidden="true">↑</span>回到卷首</a>
+    </div>
+  </footer>
+
+  <script src="scripts/data.js"></script>
+  <script src="scripts/site.js"></script>
+  <script src="scripts/page-home.js"></script>
+</body>
+</html>
