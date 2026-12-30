@@ -1,6 +1,34 @@
 # 时序 · 二十四节气长卷
 
+![卷首 · 今日节气（冬至）](docs/screenshots/home.png)
+
+<p>
+  <img alt="HTML5" src="https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white">
+  <img alt="CSS3" src="https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white">
+  <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black">
+  <img alt="零依赖" src="https://img.shields.io/badge/zero--dependencies-1f1f1f">
+  <img alt="页面数" src="https://img.shields.io/badge/pages-29-b33a23">
+  <img alt="离线可用" src="https://img.shields.io/badge/offline-ready-3f7d5a">
+</p>
+
 > 一个零依赖的中文多页交互作业：5 个功能页 + 24 个节气详情页，共 29 个静态页面。卷首看今日节气，节气盘看周期，物候页看三候风物，节气历看全年，每一节气都有自己的独立页面与地址。
+
+**在线预览**：<https://cxk0753.github.io/solar-terms/> ｜ **本地运行**：双击 `index.html`，不需要安装依赖或联网。
+
+## 页面预览
+
+| 卷首 · 今日节气 | 节气盘 · 二十四节点 |
+|:---:|:---:|
+| [![卷首](docs/screenshots/home.png)](docs/screenshots/home.png) | [![节气盘](docs/screenshots/wheel.png)](docs/screenshots/wheel.png) |
+| 今日节气大字、竖排诗笺、倒计时与三候一屏读完 | 立春起顺时针 24 个节点，点选看释义，再点一次进详情 |
+| **物候 · 三候风物** | **节气历 · 四季二十四笺** |
+| [![物候](docs/screenshots/hou.png)](docs/screenshots/hou.png) | [![节气历](docs/screenshots/calendar.png)](docs/screenshots/calendar.png) |
+| 24 节气切换条，一页读完三候、习俗、时令食单与诗句 | 春夏秋冬各六节，24 张节气笺都是真实链接，当令带小签 |
+| **节气笺 · 独立详情页** | **移动端 · 390px** |
+| [![节气笺](docs/screenshots/term.png)](docs/screenshots/term.png) | [![移动端](docs/screenshots/mobile.png)](docs/screenshots/mobile.png) |
+| 每个节气一个静态地址，含上一 / 下一节气翻页 | 窄屏两行顶栏，主导航横向滑动不消失，无横向溢出 |
+
+> 截图为本机 Edge 无头模式实拍（1440 × 900 / 1000，移动端 390 × 844），拍摄日期 2026-12-30。
 
 | 项目 | 内容 |
 |---|---|
@@ -73,6 +101,7 @@ solar-terms/
 │   ├── page-calendar.js    节气历：24 张链接卡片与当令标记
 │   └── build-terms.mjs     Node 静态生成器：生成 terms/*.html（零依赖）
 ├── assets/fonts/           NotoSerifSC-var.woff2 / NotoSansSC-var.woff2（约 770 KB）
+├── docs/screenshots/       README 页面预览截图（home / wheel / hou / calendar / term / mobile）
 └── README.md
 ```
 
@@ -117,6 +146,7 @@ solar-terms/
 
 ## 七、更新记录
 
+- **2026-12-30 上线 GitHub**：仓库公开于 <https://github.com/CXK0753/solar-terms>，开启 GitHub Pages 在线预览（<https://cxk0753.github.io/solar-terms/>）；README 补充徽章、页面预览截图（`docs/screenshots/` 6 张，Edge 无头实拍）与预览链接。
 - **2026-12-28 多页改版**：由单页长卷拆分为「卷首 / 节气盘 / 物候 / 节气历 / 关于」五个功能页 + 24 个节气详情页，新增导览卡、二十四节气索引、节气笺翻页器、面包屑与页尾「继续读」；窄屏顶栏改为两行以保留主导航；圆盘补透明热区；字体子集按全站文本重新生成（1180 字形，约 770 KB）。
 
 ## 八、已知不足与可以继续做的事
